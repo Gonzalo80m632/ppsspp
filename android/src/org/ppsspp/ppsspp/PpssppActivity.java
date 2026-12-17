@@ -775,6 +775,32 @@ public class PpssppActivity extends AppCompatActivity implements SensorEventList
 		// using Intent extra string. Intent extra will be null if launch normal
 		// (from app drawer or file explorer).
 		String shortcutParam = parseIntent(getIntent());
+				// Gundam: abrir siempre el juego incluido en el APK.
+		if (shortcutParam == null || shortcutParam.isEmpty()) {
+			File dir = getExternalFilesDir(null);
+			if (dir != null) {
+				File gameFile = new File(dir, "gundam.iso");
+				if (!gameFile.exists()) {
+					File tmp = new File(dir, "gundam.tmp");
+					try (InputStream in = getAssets().open("gundam.iso");
+						java.io.FileOutputStream out = new java.io.FileOutputStream(tmp)) {
+						byte[] buf = new byte[1 << 20];
+						int n;
+						while ((n = in.read(buf)) > 0) {
+							out.write(buf, 0, n);
+						}
+						out.flush();
+						tmp.renameTo(gameFile);
+					} catch (Exception e) {
+						Log.e(TAG, "No se pudo copiar el juego: " + e);
+						tmp.delete();
+					}
+				}
+				if (gameFile.exists()) {
+					shortcutParam = "\"" + gameFile.getAbsolutePath() + "\"";
+				}
+			}
+		}
 		if (shortcutParam != null) {
 			Log.i(TAG, "Found Shortcut Parameter in data, passing on: " + shortcutParam);
 			setShortcutParam(shortcutParam);

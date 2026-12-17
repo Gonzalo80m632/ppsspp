@@ -193,7 +193,7 @@ android {
 	productFlavors {
 		create("normal") {
 			isDefault = true
-			applicationId = "org.ppsspp.ppsspp"
+			applicationId = "org.mio.Gundam"
 			dimension = "variant"
 			externalNativeBuild {
 				cmake {
@@ -212,7 +212,7 @@ android {
 			}
 		}
 		create("gold") {
-			applicationId = "org.mio.Gundam"
+			applicationId = "org.ppsspp.ppssppgold"
 			dimension = "variant"
 			externalNativeBuild {
 				cmake {

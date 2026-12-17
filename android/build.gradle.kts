@@ -118,7 +118,7 @@ android {
 	}
 
 	defaultConfig {
-		applicationId = "org.ppsspp.ppsspp"
+		applicationId = "org.mio.Gundam"
 		// Access the git version info via the extension
 		if (gitVersionName != "unknown") {
 			println("INFO: Overriding Android Version Name, Code: $gitVersionName $gitVersionCode")
@@ -212,7 +212,7 @@ android {
 			}
 		}
 		create("gold") {
-			applicationId = "org.ppsspp.ppssppgold"
+			applicationId = "org.mio.Gundam"
 			dimension = "variant"
 			externalNativeBuild {
 				cmake {
